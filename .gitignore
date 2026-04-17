@@ -1,0 +1,44 @@
+.gitnexus
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data
+data/library.db
+data/library.db-*
+data/cache/*
+!data/cache/.gitkeep
+data/obsidian/*
+!data/obsidian/.gitkeep
+
+# Logs
+*.log
+
+# Local config overrides
+config.local.toml
+.env
+
+# Documentation
+docs/
+

@@ -1,0 +1,28 @@
+# Core
+pydantic>=2.0
+toml>=0.10
+
+# CLI
+typer>=0.9.0
+rich>=13.0
+
+# Database & Vector Search
+sqlite-vec>=0.1.0
+
+# PDF Extraction
+pymupdf>=1.23.0
+
+# Embeddings
+sentence-transformers>=2.2
+
+# LLM / OpenAI
+openai>=1.0
+
+# Web UI
+streamlit>=1.30
+
+# MCP Server
+mcp>=1.0
+
+# HTTP Client
+httpx>=0.25

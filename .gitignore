@@ -39,6 +39,14 @@ data/obsidian/*
 config.local.toml
 .env
 
-# Documentation
-docs/
+# Documentation (internal planning only - exclude ROADMAP, keep screenshots)
+docs/ROADMAP.md
+docs/PROJECT_PLAN.md
 
+# AI/Agent metadata
+.claude/
+.hive/
+AGENTS.md
+CLAUDE.md
+
+.hive/issues.jsonl

@@ -1,0 +1,10 @@
+[server]
+# Disable file watcher to prevent warnings from transformers models
+# that require torchvision (which we don't need for NLP)
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[logger]
+level = "warning"

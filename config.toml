@@ -1,0 +1,92 @@
+# Research Library Configuration
+# Copy this file and adjust paths for your environment.
+
+[library]
+scan_paths = [
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Biblioteca",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Libros que estoy estudiando",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Manuales",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Python",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/R",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/MATLAB",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Matlab-codes",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Matlab-codigos",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Codigos-Python",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/modeling book examples and exercises",
+    "/home/lucy/Respaldos_Disco/Completo_Documentos/Trabajos U recuperados",
+]
+
+exclude_patterns = [
+    "__pycache__",
+    ".ipynb_checkpoints",
+    ".git",
+    "*.tmp",
+    "*.log",
+    "Thumbs.db",
+    ".DS_Store",
+]
+
+supported_extensions = [".pdf", ".epub", ".djvu", ".txt", ".md"]
+
+[database]
+path = "./data/library.db"
+
+[cache]
+path = "./data/cache"
+max_size_mb = 2044
+
+[chunking]
+strategy = "semantic"
+min_paragraph_length = 80
+max_chunk_tokens = 1000
+overlap_tokens = 100
+preserve_section_headers = true
+max_chunks_per_doc = 200
+
+[embeddings]
+provider = "sentence-transformers"
+model = "all-MiniLM-L6-v2"
+dimensions = 384
+batch_size = 32
+device = "cpu"  # set to "cuda" if GPU is available
+
+[llm]
+# NPU-optimized local inference via FastFlowLM (FLM)
+provider = "flm"
+model = "qwen3.5:9b"
+base_url = "http://localhost:52625/v1"
+
+# Fallback options (uncomment one to use):
+# provider = "ollama"
+# model = "llama3.2"
+# base_url = "http://localhost:11434/v1"
+#
+# provider = "openai"
+# api_key = "sk-..."
+# model = "gpt-4o-mini"
+
+temperature = 0.3
+max_tokens = 2048
+request_timeout = 300  # FLM/NPU may need longer for first inference
+
+[llm.extra]
+pmode = "performance"      # powersaver | balanced | performance | turbo
+auto_start = true
+
+[enrichment]
+enabled = true
+max_text_length = 15000
+extract_concepts = true
+concept_count = 10
+
+[obsidian]
+vault_path = "./data/obsidian"
+note_folder = "Library"
+daily_sync = true
+
+[ui]
+port = 8501
+
+[mcp]
+enabled = true
+server_name = "research-library"
